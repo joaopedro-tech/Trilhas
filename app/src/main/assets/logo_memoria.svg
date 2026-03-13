@@ -1,0 +1,24 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+
+<rect x="140" y="200" width="140" height="180" rx="30" fill="#5B8CFF"></rect>
+<rect x="260" y="160" width="140" height="180" rx="30" fill="#7B5CFF"></rect>
+
+<!-- olhos carta 1 -->
+<circle cx="190" cy="270" r="16" fill="white"></circle>
+<circle cx="230" cy="270" r="16" fill="white"></circle>
+
+<circle cx="190" cy="270" r="8" fill="#222"></circle>
+<circle cx="230" cy="270" r="8" fill="#222"></circle>
+
+<!-- olhos carta 2 -->
+<circle cx="310" cy="230" r="16" fill="white"></circle>
+<circle cx="350" cy="230" r="16" fill="white"></circle>
+
+<circle cx="310" cy="230" r="8" fill="#222"></circle>
+<circle cx="350" cy="230" r="8" fill="#222"></circle>
+
+<!-- sorrisos -->
+<path d="M175 310 Q210 335 245 310" stroke="#222" stroke-width="8" fill="none" stroke-linecap="round"></path>
+<path d="M295 270 Q330 295 365 270" stroke="#222" stroke-width="8" fill="none" stroke-linecap="round"></path>
+
+</svg>
