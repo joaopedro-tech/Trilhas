@@ -98,8 +98,8 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
                 public void run() {
                     imgPrimeiroToque.setImageResource(R.drawable.ic_action_name);
                     imgSegundoToque.setImageResource(R.drawable.ic_action_name);
-                    imgPrimeiroToque.setBackgroundColor(Color.WHITE);
-                    imgSegundoToque.setBackgroundColor(Color.WHITE);
+                    imgPrimeiroToque.setBackgroundColor(Color.alpha(16777215));
+                    imgSegundoToque.setBackgroundColor(Color.alpha(16777215));
                 }
             }, 3000);
         }
