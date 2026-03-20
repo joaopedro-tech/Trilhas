@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -16,9 +17,9 @@ import java.util.Collections;
 
 public class Tela03 extends AppCompatActivity implements View.OnClickListener{
     private ImageView img1, img2, img3, img4, img5, img6, img7, img8, imgPrimeiroToque, imgSegundoToque;
-
-    private int imagemPrimeiroToque, imagemSegundoToque, contaToque;
-    private TextView texto;
+    private Button btnRestart, btnFinish;
+    private int imagemPrimeiroToque, imagemSegundoToque, contaToque, paresAcertados;
+    private TextView texto, contador;
     private ArrayList<Integer> lista;
     private boolean esperando = false;
 
@@ -41,30 +42,7 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
                 texto.setText(x);
             }
         }
-        img1 = findViewById(R.id.imageView1);
-        img2 = findViewById(R.id.imageView2);
-        img3 = findViewById(R.id.imageView3);
-        img4 = findViewById(R.id.imageView4);
-        img5 = findViewById(R.id.imageView5);
-        img6 = findViewById(R.id.imageView6);
-        img7 = findViewById(R.id.imageView7);
-        img8 = findViewById(R.id.imageView8);
-        img1.setOnClickListener(this);
-        img2.setOnClickListener(this);
-        img3.setOnClickListener(this);
-        img4.setOnClickListener(this);
-        img5.setOnClickListener(this);
-        img6.setOnClickListener(this);
-        img7.setOnClickListener(this);
-        img8.setOnClickListener(this);
-        img1.setEnabled(false);
-        img2.setEnabled(false);
-        img3.setEnabled(false);
-        img4.setEnabled(false);
-        img5.setEnabled(false);
-        img6.setEnabled(false);
-        img7.setEnabled(false);
-        img8.setEnabled(false);
+        paresAcertados = 0;
         lista = new ArrayList<Integer>();
         lista.add(R.drawable.ic_action_name_5);
         lista.add(R.drawable.ic_action_name_5);
@@ -74,24 +52,38 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
         lista.add(R.drawable.ic_action_name_7);
         lista.add(R.drawable.ic_action_name_8);
         lista.add(R.drawable.ic_action_name_8);
-        Collections.shuffle(lista);
-        img1.setImageResource(lista.get(0));
-        img2.setImageResource(lista.get(1));
-        img3.setImageResource(lista.get(2));
-        img4.setImageResource(lista.get(3));
-        img5.setImageResource(lista.get(4));
-        img6.setImageResource(lista.get(5));
-        img7.setImageResource(lista.get(6));
-        img8.setImageResource(lista.get(7));
         Handler handler = new Handler();
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
+                contador.setText("3");
+            }
+        }, 1000);
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                contador.setText("2");
+            }
+        }, 2000);
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                contador.setText("1");
+            }
+        }, 3000);
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                contador.setText("Já!");
+                // Oculta imagens E habilita
                 img1.setImageResource(R.drawable.ic_action_name);
-                img2.setImageResource(R.drawable.ic_action_name);
                 img3.setImageResource(R.drawable.ic_action_name);
-                img4.setImageResource(R.drawable.ic_action_name);
+                img2.setImageResource(R.drawable.ic_action_name);
                 img5.setImageResource(R.drawable.ic_action_name);
+                img4.setImageResource(R.drawable.ic_action_name);
                 img6.setImageResource(R.drawable.ic_action_name);
                 img7.setImageResource(R.drawable.ic_action_name);
                 img8.setImageResource(R.drawable.ic_action_name);
@@ -103,8 +95,15 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
                 img6.setEnabled(true);
                 img7.setEnabled(true);
                 img8.setEnabled(true);
+                // Esconde contador após 1000ms
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        contador.setVisibility(View.GONE);
+                    }
+                }, 1000);
             }
-        }, 3000);
+        }, 4000);
         imgPrimeiroToque = new ImageView(this);
         imgSegundoToque = new ImageView(this);
         contaToque = 0;
@@ -119,6 +118,10 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
             imgSegundoToque.setEnabled(false);
             imgSegundoToque.setBackgroundColor(Color.GREEN);
             esperando = false;  // Acertou, libera logo
+            paresAcertados++;
+        }else if(paresAcertados == 4){
+            contador.setText("Vitória!");
+
         }else{
             imgPrimeiroToque.setBackgroundColor(Color.RED);
             imgSegundoToque.setBackgroundColor(Color.RED);
@@ -155,6 +158,44 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
         }
     }
 
+    private void carregaTudo(){
+        img1 = findViewById(R.id.imageView1);
+        img2 = findViewById(R.id.imageView2);
+        img3 = findViewById(R.id.imageView3);
+        img4 = findViewById(R.id.imageView4);
+        img5 = findViewById(R.id.imageView5);
+        img6 = findViewById(R.id.imageView6);
+        img7 = findViewById(R.id.imageView7);
+        img8 = findViewById(R.id.imageView8);
+        contador = findViewById(R.id.contador);
+        btnFinish = findViewById(R.id.btnFinish);
+        btnRestart = findViewById(R.id.btnRestart);
+        img1.setOnClickListener(this);
+        img2.setOnClickListener(this);
+        img3.setOnClickListener(this);
+        img4.setOnClickListener(this);
+        img5.setOnClickListener(this);
+        img6.setOnClickListener(this);
+        img7.setOnClickListener(this);
+        img8.setOnClickListener(this);
+        img1.setEnabled(false);
+        img2.setEnabled(false);
+        img3.setEnabled(false);
+        img4.setEnabled(false);
+        img5.setEnabled(false);
+        img6.setEnabled(false);
+        img7.setEnabled(false);
+        img8.setEnabled(false);
+        Collections.shuffle(lista);
+        img1.setImageResource(lista.get(0));
+        img2.setImageResource(lista.get(1));
+        img3.setImageResource(lista.get(2));
+        img4.setImageResource(lista.get(3));
+        img5.setImageResource(lista.get(4));
+        img6.setImageResource(lista.get(5));
+        img7.setImageResource(lista.get(6));
+        img8.setImageResource(lista.get(7));
+    }
     @Override
     public void onClick(View v) {
         if(esperando) return;
@@ -246,6 +287,11 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener{
                 imgSegundoToque = img8;
                 imagemSegundoToque = lista.get(7);
                 compara(imagemPrimeiroToque, imagemSegundoToque);
+            }
+        }
+        if(paresAcertados == 4){
+            if(v == btnRestart){
+                carregaTudo();
             }
         }
     }
